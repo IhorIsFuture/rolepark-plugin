@@ -2,6 +2,15 @@
 
 All notable changes to the RolePark plugin for Claude are listed here. The version matches `version` in `.claude-plugin/plugin.json` (Claude) and in the root `plugin.json` (ChatGPT and Codex); raise both with every release.
 
+## [1.5.0] - 2026-10-16
+
+### Changed
+
+- Confirmation, said honestly: the skills still show each change and wait for the user's yes, and the README and the ChatGPT listing now explain that this is an instruction to the AI, not a lock in RolePark. Whether Claude or ChatGPT also asks before a tool call depends on the assistant's settings ("Allow always" in Claude, the app's permissions in ChatGPT); RolePark carries out an allowed call at once; "Make changes" allows the calls and is not a separate confirmation of each action. For emails to candidates and publications, ask to see the text first and give an explicit yes.
+- Job boards: on Djinni the assistant publishes; on the paid boards Work.ua and robota.ua it does not publish. It shows the posting's status, the cost in publications and a link to the vacancy's job board panel in RolePark, and updates a posting that is already live there without using a publication. `create-vacancy` follows the same rule and never tries to publish on a paid board.
+- AI agents in a company that signed up for RolePark by itself are on from the start with View and changes; an admin can switch them off or choose View only. README and the ChatGPT listing no longer say they are off by default.
+- README (EN and UA): all 42 connector tools (23 read, 19 write), with the meaning-based `search_candidates_semantic` added; the RolePark connector is still under review in the Claude directory, so the README shows how to add it by hand as a custom connector (Customize → Connectors → Add custom connector, `https://rolepark.com/api/mcp`).
+
 ## [1.4.0] - 2026-10-08
 
 ### Added

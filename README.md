@@ -1,13 +1,13 @@
 # RolePark for Claude
 
-Ready-made recruiting workflows for [RolePark](https://rolepark.com), the applicant tracking system. Ask Claude for your daily briefing, a shortlist of new applicants, an interview prep brief, matching candidates from your own database, a new candidate from a pasted CV, a new vacancy from a job description, a review of incoming applications with the candidates' answers, an email to a candidate, an interview scorecard, a vacancy analytics report, or a pipeline update for the hiring manager. Claude works in RolePark with your own access, and it asks before changing anything.
+Ready-made recruiting workflows for [RolePark](https://rolepark.com), the applicant tracking system. Ask Claude for your daily briefing, a shortlist of new applicants, an interview prep brief, matching candidates from your own database, a new candidate from a pasted CV, a new vacancy from a job description, a review of incoming applications with the candidates' answers, an email to a candidate, an interview scorecard, a vacancy analytics report, or a pipeline update for the hiring manager. Claude works in RolePark with your own access, and the skills have it show you each change and wait for your yes.
 
 *Українською: [нижче](#українською).*
 
 ## What you need
 
 - **A RolePark account** in your company's workspace. [Sign up or sign in at rolepark.com](https://rolepark.com).
-- **AI agents turned on for your company.** They are off by default. A RolePark company admin chooses **View only** or **View and changes** in **Company settings → AI agents**. The feature is free on every RolePark plan.
+- **AI agents allowed for your company.** In a company that signed up for RolePark by itself, they are on from the start with **View and changes**; in other companies a company admin turns them on. An admin can switch them off or choose **View only** or **View and changes** at any time in **Company settings → AI agents**. The feature is free on every RolePark plan.
 - **A Claude plan that can add plugins from the directory**: Pro, Max, Team or Enterprise.
 
 ## Install and connect
@@ -17,17 +17,23 @@ Ready-made recruiting workflows for [RolePark](https://rolepark.com), the applic
 3. Sign in to RolePark and select **Allow**. Keep **Make changes** checked if you want Claude to add candidates, move stages, schedule interviews, add notes and tasks, create, publish, pause or close vacancies, review incoming applications, email candidates, submit scorecards, reschedule or cancel interviews, and update the company profile. Without it, Claude can only look things up.
 4. In Claude Code, the plugin arrives as a synced plugin. Run `/mcp` and authenticate the `rolepark` server.
 
-The plugin uses the same RolePark connector as the RolePark listing in the Connectors directory (https://rolepark.com/api/mcp). If you already connected it, there is nothing more to connect, and you see one set of RolePark tools.
+The plugin uses the RolePark connector at https://rolepark.com/api/mcp. RolePark has applied to the Claude connectors directory, and the review is not finished yet, so you may not find RolePark there. You can connect the same connector by hand:
+
+1. In Claude on the web or in the desktop app, open **Customize → Connectors**, select **+ Add**, then **Add custom connector**.
+2. Enter the name **RolePark** and the remote MCP server URL `https://rolepark.com/api/mcp`, keep the authentication settings Claude detected and select **Add**.
+3. Select **Connect**, sign in to RolePark and select **Allow**.
+
+On Team and Enterprise plans an Owner first adds it in **Organization settings → Connectors → Add → Custom → Web** with the same URL; then each person connects with their own RolePark account. If RolePark is already connected, there is nothing more to connect: the plugin uses it, and you see one set of RolePark tools. Step-by-step help: https://rolepark.com/ai-assistants
 
 ## ChatGPT and Codex
 
 The same plugin is packaged for the ChatGPT and Codex plugin directory: the root `plugin.json` and `mcp.json` describe it there, and the eleven skills are shared. Once RolePark is published in that directory:
 
 1. In ChatGPT or Codex, open **Plugins**, find **RolePark** and add it.
-2. Connect it, sign in to RolePark and allow access. Keep **Make changes** checked if you want the assistant to add candidates, move stages, schedule interviews, add notes and tasks, create, publish, pause or close vacancies, review incoming applications, email candidates, submit scorecards, reschedule or cancel interviews, update candidates and tags, publish on Djinni and update the company profile.
+2. Connect it, sign in to RolePark and allow access. Keep **Make changes** checked if you want the assistant to add candidates, move stages, schedule interviews, add notes and tasks, create, publish, pause or close vacancies, review incoming applications, email candidates, submit scorecards, reschedule or cancel interviews, update candidates and tags, publish on Djinni, show a vacancy's status on Work.ua and robota.ua, and update the company profile.
 3. Ask in your own words, for example "Who is at each stage of the Senior QA Engineer vacancy?".
 
-The same rules apply there: your own RolePark access, a confirmation before every change, and every change recorded in your company's audit log. What the assistant reads from RolePark becomes part of your conversation and is processed by OpenAI under your agreement with OpenAI. You can disconnect in RolePark under **Profile → AI agents**.
+The same rules apply there: your own RolePark access, skills that show each change and wait for your yes, and every change recorded in your company's audit log. Whether ChatGPT also asks before a tool call depends on the app's permissions in ChatGPT (see [How it keeps you in control](#how-it-keeps-you-in-control)). What the assistant reads from RolePark becomes part of your conversation and is processed by OpenAI under your agreement with OpenAI. You can disconnect in RolePark under **Profile → AI agents**.
 
 ## What you can ask
 
@@ -49,13 +55,14 @@ Describe the task in your own words, in Ukrainian, English, Polish or another la
 
 ## RolePark tools
 
-The skills use the tools of the RolePark connector. You can also ask for any of them directly. Write tools are available only with **Make changes**.
+The skills use the 42 tools of the RolePark connector: 23 read and 19 write. You can also ask for any of them directly. Write tools are available only with **Make changes**.
 
 | Tool | Kind | What it does |
 |---|---|---|
 | `whoami` | read | Who the connection acts for, the company, and whether it may make changes |
 | `search` | read | Quick lookup of candidates, vacancies and tasks by name, email or title |
 | `list_candidates` | read | Candidates in your database, with filters and a boolean CV search |
+| `search_candidates_semantic` | read | People in your database found by the meaning of a description, or similar to another candidate |
 | `get_candidate` | read | A candidate's profile and the vacancies they are in |
 | `get_candidate_activity` | read | A candidate's timeline: stage moves, emails, interviews, notes |
 | `get_candidate_cv` | read | The text extracted from a candidate's CV (not while the candidate is anonymized for you); each read is logged |
@@ -90,14 +97,15 @@ The skills use the tools of the RolePark connector. You can also ask for any of 
 | `reschedule_interview` | write | Moves an interview; the candidate and interviewers are told |
 | `cancel_interview` | write | Cancels an interview; the candidate and interviewers are told |
 | `get_vacancy_stats` | read | Funnel, conversion, days in stage and sources of a vacancy |
-| `publish_vacancy_to_boards` | write | Publishes a published vacancy on Djinni, if your company connected it |
+| `publish_vacancy_to_boards` | write | Job boards your company connected. Without a board, shows the vacancy's status on each of them. On Djinni, publishes an active vacancy (the board may moderate it). On the paid boards Work.ua and robota.ua it does not publish: it shows the posting's status, how many publications it would use, what is left in your package and a link to the vacancy's job board panel in RolePark, where a person publishes it; a posting that is already live there it updates without using a publication |
 | `get_company_profile` | read | Your company's public profile and career page address |
 | `update_company_profile` | write | Changes the company profile, logo or cover image (company admins) |
 
 ## How it keeps you in control
 
 - **Your own access, never more.** Claude sees and does only what you can in RolePark. If your role can't open something, Claude tells you instead of working around it.
-- **Nothing changes without your yes.** Before Claude adds a candidate, puts someone into a vacancy, moves a stage, schedules an interview, adds a note, creates a task, creates, publishes, pauses or closes a vacancy, accepts or declines an incoming application, emails a candidate, submits a scorecard, reschedules or cancels an interview, changes a candidate's profile or tags, publishes a vacancy on Djinni or changes the company profile, it shows exactly what will change and waits for you to confirm. Moving a candidate to offer, hired or rejected emails the vacancy's recruiter and hiring manager (except whoever made the move and anyone who turned these notifications off), not the candidate; the candidate is emailed only if interviews are cancelled together with the move. A scheduled interview sends the usual invitations to the candidate and interviewers. A new vacancy is always a draft; it appears on your career page only after you confirm publishing, and the usual plan limit applies (3 published vacancies on the Free plan). Closing a vacancy closes its open applications. An email to a candidate goes out at once and can't be recalled, so Claude shows the exact text first; rescheduling or cancelling an interview tells the candidate and the interviewers. Claude warns you before each of these. Interview times always include a time zone, and if someone is busy, nothing is scheduled and Claude shows the conflicts.
+- **The skills tell Claude to ask before it changes anything.** Before Claude adds a candidate, puts someone into a vacancy, moves a stage, schedules an interview, adds a note, creates a task, creates, publishes, pauses or closes a vacancy, accepts or declines an incoming application, emails a candidate, submits a scorecard, reschedules or cancels an interview, changes a candidate's profile or tags, publishes a vacancy on Djinni or changes the company profile, the skills have it show exactly what will change and wait for you to confirm. Moving a candidate to offer, hired or rejected emails the vacancy's recruiter and hiring manager (except whoever made the move and anyone who turned these notifications off), not the candidate; the candidate is emailed only if interviews are cancelled together with the move. A scheduled interview sends the usual invitations to the candidate and interviewers. A new vacancy is always a draft; it appears on your career page only after you confirm publishing, and the usual plan limit applies (3 published vacancies on the Free plan). Closing a vacancy closes its open applications. An email to a candidate goes out at once and can't be recalled, so Claude shows the exact text first; rescheduling or cancelling an interview tells the candidate and the interviewers. Claude warns you before each of these. Interview times always include a time zone, and if someone is busy, nothing is scheduled and Claude shows the conflicts. On the paid boards Work.ua and robota.ua Claude does not publish: it shows the status, the cost in publications and a link to the vacancy's job board panel in RolePark.
+- **What decides whether you are asked.** The confirmation above is an instruction to the AI, not a lock in RolePark: once the assistant calls a tool you allowed, RolePark carries it out at once, for example an email to a candidate goes out straight away. Claude may also ask before a tool call, depending on its settings: if you choose **Allow always** for a tool, emails and publications go out without a separate question. **Make changes** in RolePark lets the assistant make these calls; it is not a separate confirmation of each action. For emails to candidates and publications, ask Claude to show you the text first and give an explicit yes.
 - **Anonymized candidates stay anonymous.** On blind-review stages, hiring managers and interviewers see "Candidate #XXXX", and Claude never tries to find out who it is.
 - **Facts, with sources.** Every item names the candidate or vacancy it came from, with a link to RolePark. Missing data is reported as missing, not guessed.
 - **Fair screening.** Shortlists and matches use job-related criteria only. They are suggestions, and the decision is yours.
@@ -107,7 +115,7 @@ The skills use the tools of the RolePark connector. You can also ask for any of 
 
 This plugin contains instructions for Claude and the address of the RolePark connector. It runs no code of its own, stores nothing, and sends nothing anywhere else.
 
-- When you use it, Claude calls RolePark at https://rolepark.com/api/mcp with your RolePark sign-in (OAuth). Claude reads the candidates (including the text of their CVs, when you may open the CV), notes, vacancies, pipelines, interviews and tasks that you can see; every CV read is recorded in your company's sensitive data access log. It writes only the changes you confirm. If you give a link to a new company logo or cover image, RolePark's server downloads that image once (public https addresses only, PNG, JPEG or WebP up to 2 MB) and stores its own copy.
+- When you use it, Claude calls RolePark at https://rolepark.com/api/mcp with your RolePark sign-in (OAuth). Claude reads the candidates (including the text of their CVs, when you may open the CV), notes, vacancies, pipelines, interviews and tasks that you can see; every CV read is recorded in your company's sensitive data access log. It writes only through the tools you allowed, and the skills have it confirm each change with you first. If you give a link to a new company logo or cover image, RolePark's server downloads that image once (public https addresses only, PNG, JPEG or WebP up to 2 MB) and stores its own copy.
 - What Claude reads from RolePark becomes part of your conversation and is processed by Anthropic under your agreement with Anthropic.
 - RolePark records every change made through Claude in your company's audit log, with the app's name.
 - You can disconnect at any time: in RolePark under **Profile → AI agents → Disconnect**, or in Claude under **Customize → Connectors**. A company admin can turn AI agents off for everyone.
@@ -116,7 +124,7 @@ Privacy policy: https://rolepark.com/privacy · Terms: https://rolepark.com/term
 
 ## Troubleshooting
 
-- **Claude says it has no RolePark tools.** Open the plugin's **Connectors** tab and connect RolePark.
+- **Claude says it has no RolePark tools.** Open the plugin's **Connectors** tab and connect RolePark. If RolePark isn't offered there, add it by hand as a custom connector with the URL `https://rolepark.com/api/mcp` (see [Install and connect](#install-and-connect)).
 - **"AI agents are turned off for your company."** Ask a RolePark company admin to choose **View only** or **View and changes** in **Company settings → AI agents**, then connect again.
 - **Claude can look things up but can't make changes.** Your company allows **View only**, or you didn't allow **Make changes** when connecting. Ask your admin for **View and changes**, then disconnect and connect again with **Make changes** checked.
 - **"The user does not have permission for this in RolePark."** Your RolePark role doesn't allow that action, for example an interviewer moving stages.
@@ -130,12 +138,12 @@ Email [help@rolepark.com](mailto:help@rolepark.com). You can also use the feedba
 
 ## Українською
 
-**RolePark для Claude** — готові сценарії роботи рекрутера в [RolePark](https://rolepark.com) просто в розмові з Claude: ранковий брифінг, шортлист нових відгуків, підготовка до співбесіди, пошук кандидатів у власній базі, додавання кандидата з резюме, створення вакансії з опису, розгляд відгуків з відповідями кандидатів, лист кандидату, оцінка після інтерв'ю, звіт по вакансії та апдейт для наймаючого менеджера. Claude працює з вашими правами в RolePark і нічого не змінює без вашого підтвердження.
+**RolePark для Claude** — готові сценарії роботи рекрутера в [RolePark](https://rolepark.com) просто в розмові з Claude: ранковий брифінг, шортлист нових відгуків, підготовка до співбесіди, пошук кандидатів у власній базі, додавання кандидата з резюме, створення вакансії з опису, розгляд відгуків з відповідями кандидатів, лист кандидату, оцінка після інтерв'ю, звіт по вакансії та апдейт для наймаючого менеджера. Claude працює з вашими правами в RolePark, а скіли кажуть йому показувати кожну зміну й чекати вашого «так».
 
 ### Що потрібно
 
 - **Акаунт RolePark** у робочому просторі вашої компанії.
-- **AI-агенти ввімкнені для компанії.** За замовчуванням їх вимкнено. Адміністратор компанії обирає **Лише перегляд** або **Перегляд і зміни** в **Налаштуваннях компанії → AI-агенти**. Безкоштовно на кожному тарифі RolePark.
+- **AI-агенти дозволені для компанії.** У компанії, що сама зареєструвалася в RolePark, їх увімкнено одразу в режимі **Перегляд і зміни**; в інших компаніях їх вмикає адміністратор. Адміністратор будь-коли може вимкнути їх або обрати **Лише перегляд** чи **Перегляд і зміни** в **Налаштуваннях компанії → AI-агенти**. Безкоштовно на кожному тарифі RolePark.
 - **План Claude, на якому можна додавати плагіни з каталогу**: Pro, Max, Team або Enterprise.
 
 ### Як встановити й підключити
@@ -144,9 +152,11 @@ Email [help@rolepark.com](mailto:help@rolepark.com). You can also use the feedba
 2. На вкладці **Connectors** плагіна підключіть **RolePark**. На планах Team і Enterprise конектор спершу додає Owner організації, а потім кожен підключається зі своїм акаунтом RolePark.
 3. Увійдіть у RolePark і натисніть **Дозволити**. Залиште позначку **Зміни**, якщо хочете, щоб Claude додавав кандидатів, переводив етапи, призначав інтерв'ю, додавав нотатки й задачі, а також створював, публікував, ставив на паузу чи закривав вакансії, розглядав відгуки, писав кандидатам, вносив оцінки, переносив чи скасовував інтерв'ю й змінював профіль компанії. Без цього Claude лише переглядає дані.
 
+Плагін працює через конектор RolePark (`https://rolepark.com/api/mcp`). RolePark подав заявку до каталогу конекторів Claude, і розгляд ще не завершено, тож там RolePark може не бути. Той самий конектор можна підключити вручну: у Claude відкрийте **Customize → Connectors**, натисніть **+ Add** → **Add custom connector**, вкажіть назву **RolePark** і адресу `https://rolepark.com/api/mcp`, натисніть **Add**, потім **Connect**, увійдіть у RolePark і натисніть **Дозволити**. На планах Team і Enterprise спершу Owner додає його в **Organization settings → Connectors → Add → Custom → Web** з тією самою адресою. Якщо RolePark уже підключено, плагін користується ним. Покрокова довідка: https://rolepark.com/uk/ai-assistants
+
 ### ChatGPT і Codex
 
-Той самий плагін зібраний і для каталогу плагінів ChatGPT і Codex: там його описують кореневі `plugin.json` і `mcp.json`, а одинадцять скілів спільні. Коли RolePark зʼявиться в цьому каталозі, відкрийте **Plugins** у ChatGPT чи Codex, додайте **RolePark**, підключіть його й увійдіть у RolePark. Правила ті самі: лише ваші права, підтвердження перед кожною зміною, журнал аудиту. Те, що асистент читає з RolePark, обробляє OpenAI згідно з вашою угодою з OpenAI.
+Той самий плагін зібраний і для каталогу плагінів ChatGPT і Codex: там його описують кореневі `plugin.json` і `mcp.json`, а одинадцять скілів спільні. Коли RolePark зʼявиться в цьому каталозі, відкрийте **Plugins** у ChatGPT чи Codex, додайте **RolePark**, підключіть його й увійдіть у RolePark. Правила ті самі: лише ваші права, скіли показують кожну зміну й чекають вашого «так», журнал аудиту. Чи питатиме ChatGPT ще й перед викликом інструмента, залежить від дозволів застосунку в ChatGPT. Те, що асистент читає з RolePark, обробляє OpenAI згідно з вашою угодою з OpenAI.
 
 ### Що можна попросити
 
@@ -164,12 +174,13 @@ Email [help@rolepark.com](mailto:help@rolepark.com). You can also use the feedba
 
 ### Інструменти RolePark
 
-Скіли користуються інструментами конектора RolePark; їх можна просити й напряму. Читання: `whoami`, `search`, `list_candidates`, `get_candidate`, `get_candidate_activity`, `get_candidate_cv` (текст CV; кожне прочитання — у журналі), `get_candidate_notes`, `list_vacancies`, `get_vacancy`, `get_vacancy_pipeline`, `match_candidates_for_vacancy`, `list_my_interviews`, `list_my_tasks`. Зміни (лише з дозволом **Зміни**): `create_candidate`, `add_candidate_to_vacancy`, `move_application_stage`, `add_note`, `create_task`, `schedule_interview`, `create_vacancy` (завжди чернетка), `update_vacancy`, `set_vacancy_status` (публікація, пауза, закриття), `review_incoming_application` (прийняти чи відхилити відгук), `send_candidate_email` (лист іде одразу), `update_candidate`, `add_tag`, `remove_tag`, `submit_scorecard`, `reschedule_interview`, `cancel_interview`, `publish_vacancy_to_boards` (Djinni), `update_company_profile` (лише адмін компанії). Ще читання: `list_team_members`, `list_stage_templates`, `list_applications`, `get_application`, `list_incoming_applications`, `list_email_templates`, `get_interview_feedback`, `get_vacancy_stats`, `get_company_profile`.
+Скіли користуються 42 інструментами конектора RolePark (23 на читання, 19 на зміни); їх можна просити й напряму. Читання: `whoami`, `search`, `list_candidates`, `search_candidates_semantic` (пошук за змістом опису чи схожих на іншого кандидата), `get_candidate`, `get_candidate_activity`, `get_candidate_cv` (текст CV; кожне прочитання — у журналі), `get_candidate_notes`, `list_vacancies`, `get_vacancy`, `get_vacancy_pipeline`, `match_candidates_for_vacancy`, `list_my_interviews`, `list_my_tasks`. Зміни (лише з дозволом **Зміни**): `create_candidate`, `add_candidate_to_vacancy`, `move_application_stage`, `add_note`, `create_task`, `schedule_interview`, `create_vacancy` (завжди чернетка), `update_vacancy`, `set_vacancy_status` (публікація, пауза, закриття), `review_incoming_application` (прийняти чи відхилити відгук), `send_candidate_email` (лист іде одразу), `update_candidate`, `add_tag`, `remove_tag`, `submit_scorecard`, `reschedule_interview`, `cancel_interview`, `publish_vacancy_to_boards` (на Djinni публікує; на платних Work.ua й robota.ua не публікує — показує стан оголошення, скільки публікацій воно забере, і посилання на панель сайтів вакансій у RolePark, а вже опубліковане там оголошення оновлює без списання), `update_company_profile` (лише адмін компанії). Ще читання: `list_team_members`, `list_stage_templates`, `list_applications`, `get_application`, `list_incoming_applications`, `list_email_templates`, `get_interview_feedback`, `get_vacancy_stats`, `get_company_profile`.
 
 ### Безпека й дані
 
 - Claude бачить і робить лише те, що можете ви в RolePark. Знеособлені кандидати лишаються знеособленими.
-- Жодних змін без вашого «так»: перед кожною дією — зокрема зміною профілю кандидата чи тегів, публікацією на Djinni і зміною профілю компанії — Claude показує, що саме зміниться. Перевід на офер, у найм чи відмову надсилає лист рекрутеру й наймаючому менеджеру вакансії (крім автора дії й тих, хто вимкнув такі сповіщення), а не кандидату; кандидат отримує лист лише про скасування інтерв'ю, якщо їх скасовано разом із переводом. Нова вакансія — завжди чернетка; на кар'єрній сторінці вона з'являється лише після підтвердженої публікації, з тим самим лімітом тарифу (на Free — 3 опубліковані), а закриття закриває її відкриті заявки. Лист кандидату йде одразу й не відкликається, тож Claude спершу показує точний текст; перенесення чи скасування інтерв'ю повідомляє кандидата й інтерв'юерів. Призначене інтерв'ю надсилає кандидату й інтерв'юерам звичайні запрошення; час завжди з часовим поясом, а якщо хтось зайнятий, нічого не створюється і Claude показує конфлікти.
+- Скіли кажуть Claude питати перед змінами: перед кожною дією — зокрема зміною профілю кандидата чи тегів, публікацією на Djinni і зміною профілю компанії — він має показати, що саме зміниться, і чекати вашого «так». Перевід на офер, у найм чи відмову надсилає лист рекрутеру й наймаючому менеджеру вакансії (крім автора дії й тих, хто вимкнув такі сповіщення), а не кандидату; кандидат отримує лист лише про скасування інтерв'ю, якщо їх скасовано разом із переводом. Нова вакансія — завжди чернетка; на кар'єрній сторінці вона з'являється лише після підтвердженої публікації, з тим самим лімітом тарифу (на Free — 3 опубліковані), а закриття закриває її відкриті заявки. Лист кандидату йде одразу й не відкликається, тож Claude спершу показує точний текст; перенесення чи скасування інтерв'ю повідомляє кандидата й інтерв'юерів. Призначене інтерв'ю надсилає кандидату й інтерв'юерам звичайні запрошення; час завжди з часовим поясом, а якщо хтось зайнятий, нічого не створюється і Claude показує конфлікти. На платних Work.ua й robota.ua Claude не публікує: показує стан, ціну в публікаціях і посилання на панель сайтів вакансій у RolePark.
+- Що вирішує, чи вас спитають. Підтвердження вище — це інструкція для AI, а не замок у RolePark: дозволений виклик RolePark виконує одразу, наприклад лист кандидату йде відразу. Claude може ще й питати перед викликом інструмента — це залежить від його налаштувань: якщо дозволити інструмент назавжди (**Allow always**), листи й публікації підуть без окремого питання. Дозвіл **Зміни** в RolePark — це дозвіл на виклики, а не окреме підтвердження кожної дії. Для листів кандидатам і публікацій просіть Claude спершу показати текст і давайте явне «так».
 - Плагін не запускає власного коду й нічого не зберігає. Дані йдуть лише між Claude і RolePark (https://rolepark.com/api/mcp) з вашим входом. Те, що Claude читає з RolePark, обробляє Anthropic згідно з вашою угодою з Anthropic.
 - Кожна зміна через Claude записується в журнал аудиту компанії. Відключити агента можна будь-коли: **Профіль → AI-агенти** в RolePark або **Customize → Connectors** у Claude.
 - Політика конфіденційності: https://rolepark.com/privacy. Підтримка: [help@rolepark.com](mailto:help@rolepark.com).
