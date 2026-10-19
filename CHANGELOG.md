@@ -2,6 +2,12 @@
 
 All notable changes to the RolePark plugin for Claude are listed here. The version matches `version` in `.claude-plugin/plugin.json` (Claude) and in the root `plugin.json` (ChatGPT and Codex); raise both with every release.
 
+## [1.5.1] - 2026-10-19
+
+### Fixed
+
+- ChatGPT review test cases: the expected result of the first case names the interview with Maya Chen as it is in the review company (12 Jan 2027, 11:00 Kyiv time) instead of a date that had already passed, and the Liam Walsh case asks for a note with a new text, because the old one is already on his card. The tools and workflows are unchanged.
+
 ## [1.5.0] - 2026-10-16
 
 ### Changed
