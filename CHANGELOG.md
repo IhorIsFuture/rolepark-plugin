@@ -2,6 +2,17 @@
 
 All notable changes to the RolePark plugin for Claude are listed here. The version matches `version` in `.claude-plugin/plugin.json` (Claude) and in the root `plugin.json` (ChatGPT and Codex); raise both with every release.
 
+## [1.5.2] - 2026-10-20
+
+### Changed
+
+- `create-vacancy`: after a vacancy is changed, the workflow no longer offers a separate `publish_vacancy_to_boards` call to update a live posting. RolePark sends the changed fields to live postings on the connected boards (Djinni, Work.ua, robota.ua, Jobico) by itself, in the background and without using a publication. The call is kept only for changing a board's own fields of a live posting on Work.ua or robota.ua, such as the city or category.
+- README (EN and UA): with a tool allowed permanently ("Allow always"), emails and publications "can go out" without a separate question, instead of "go out"; the `publish_vacancy_to_boards` description says that vacancy changes reach live postings by themselves.
+
+### Fixed
+
+- README (EN and UA): the manual path for adding the RolePark connector in Claude now has every step from Anthropic's help: **Continue** after the URL, **Continue** after the detected authentication settings, a sign-in option under **Authentication** and **Use Claude's published identity (Recommended)** under **OAuth client**, then **Add**.
+
 ## [1.5.1] - 2026-10-19
 
 ### Fixed
