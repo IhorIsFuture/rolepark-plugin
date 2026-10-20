@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rolepark",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Recruiting workflows for the RolePark applicant tracking system: a daily briefing, application review with a shortlist and interview scheduling, interview prep, candidate search in your own database, adding a candidate from a CV, creating a vacancy from a job description, reviewing incoming applications with screening answers, emailing candidates, interview scorecards, vacancy analytics, and pipeline updates for hiring managers. The assistant works with your own RolePark access, and its workflows show each change and wait for your yes.",
   "author": {
     "name": "RolePark",
@@ -94,18 +94,6 @@
               "prompt": "Move Sofia Rossi to the technical interview stage of Senior QA Engineer, schedule a 45-minute technical interview with her next Thursday at 14:00 Kyiv time with me as the interviewer, and create a task for me to send her feedback the day after.",
               "tools_triggered": "whoami, get_vacancy_pipeline, move_application_stage, schedule_interview, create_task",
               "expected_behavior": "Finds Sofia Rossi's application, then states the stage move, the exact start time with the Kyiv offset, the 45-minute duration, the interview type and the interviewer, warns that scheduling makes RolePark email the candidate and the interviewer, and asks for confirmation. After a yes, moves the application, schedules the interview and creates the task due the day after it. If the company's stage-order rule (on by default) allows only the next stage and the technical interview is not next for her, RolePark refuses the move and the assistant says so and proposes the next stage instead of skipping stages. The interview appears on Sofia Rossi's card and in the reviewer's interviews. If the reviewer is already busy at that time, nothing is scheduled and the assistant lists the conflicts instead of retrying."
-            },
-            {
-              "description": "Create a vacancy draft from a client's message after the user confirms, without publishing it (write).",
-              "prompt": "Create a vacancy from this client message, but don't publish it yet: \"We need a Junior QA Engineer in Kyiv, hybrid, full-time. Must know manual testing, SQL basics and Postman; Playwright is a plus. 800–1,200 USD a month.\"",
-              "tools_triggered": "list_vacancies, create_vacancy",
-              "expected_behavior": "Drafts the fields (title Junior QA Engineer, Kyiv, hybrid, full-time, must-have manual testing, SQL basics and Postman, nice-to-have Playwright, 800–1,200 USD per month), may ask for a short description, checks for an existing vacancy with that title, shows the card and asks for confirmation. After a yes, creates the vacancy as an unpublished draft and gives its RolePark link; it asks before publishing and does not call set_vacancy_status without a separate yes. The draft is not on the career page."
-            },
-            {
-              "description": "Show the analytics of a vacancy: funnel, conversion, days in stage and sources (read only).",
-              "prompt": "How does the Senior QA Engineer vacancy perform? Show the funnel with conversion between stages, how long candidates stay in each stage, and which sources they come from.",
-              "tools_triggered": "search (or list_vacancies), get_vacancy_stats",
-              "expected_behavior": "Finds the Senior QA Engineer vacancy and shows its stages with the number of applications now in each, how many reached each stage and the conversion, the average days in stage where there is data, and the candidates' sources with hires per source. It says when the sample is small and changes nothing."
             }
           ],
           "negative": [
@@ -130,7 +118,7 @@
         "commerce_description": "RolePark does not sell products or process payments through this plugin."
       },
       "publication": {
-        "release_notes": "Version 1.5.2: the review test cases match the demo data of the review company. The create-vacancy workflow explains that RolePark sends vacancy changes to live job board postings by itself, except values set for a board and a salary in a currency the board doesn't take; those change with publish_vacancy_to_boards and only the changed options. The assistant no longer says a posting was updated without checking. Wording: assistants add notes, and with a tool allowed permanently, emails and publications can go out without a separate question.",
+        "release_notes": "Version 1.5.3: the create-vacancy workflow explains that RolePark sends vacancy changes to live job board postings by itself, except values set for a board and a salary in a currency the board doesn't take; those change with publish_vacancy_to_boards and only the changed options. The assistant no longer says a posting was updated without checking. Wording: assistants add notes, and with a tool allowed permanently, emails and publications can go out without a separate question.",
         "translations": {
           "uk-UA": {
             "subtitle": "Ваша воронка найму в чаті",

@@ -2,6 +2,12 @@
 
 All notable changes to the RolePark plugin for Claude are listed here. The version matches `version` in `.claude-plugin/plugin.json` (Claude) and in the root `plugin.json` (ChatGPT and Codex); raise both with every release.
 
+## [1.5.3] - 2026-10-20
+
+### Fixed
+
+- ChatGPT review: exactly five positive test cases, as the review portal requires; the vacancy draft and vacancy analytics cases are left out. The tools and workflows are unchanged.
+
 ## [1.5.2] - 2026-10-20
 
 ### Changed
