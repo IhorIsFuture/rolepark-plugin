@@ -6,8 +6,8 @@ All notable changes to the RolePark plugin for Claude are listed here. The versi
 
 ### Changed
 
-- `create-vacancy`: after a vacancy is changed, the workflow no longer offers a separate `publish_vacancy_to_boards` call to update a live posting. RolePark sends the changed fields to live postings on the connected boards (Djinni, Work.ua, robota.ua, Jobico) by itself, in the background and without using a publication. The call is kept only for changing a board's own fields of a live posting on Work.ua or robota.ua, such as the city or category.
-- README (EN and UA): with a tool allowed permanently ("Allow always"), emails and publications "can go out" without a separate question, instead of "go out"; the `publish_vacancy_to_boards` description says that vacancy changes reach live postings by themselves.
+- `create-vacancy`: after a vacancy is changed, the workflow explains that RolePark sends the changed vacancy fields to its postings on Djinni, Jobico, Work.ua and robota.ua by itself, in the background and without using a publication, except values set separately for a board in `options` (they take priority over the vacancy) and a salary in a currency the board doesn't take (Djinni takes USD; Work.ua and robota.ua take a public salary in UAH). Those are changed with `publish_vacancy_to_boards` with `board` and `options` on any of these boards; on a paid board this uses no publication for a posting that is already live. The workflow no longer says a posting "was updated", and checks the posting's status on request, because the background update can fail or send a Djinni post to moderation again.
+- README (EN and UA): with a tool allowed permanently ("Allow always"), emails and publications "can go out" without a separate question, instead of "go out"; the `publish_vacancy_to_boards` description says that vacancy changes reach the postings by themselves, with the same exceptions, and that for a posting already live on Work.ua or robota.ua the tool updates its fields, including the board's own ones, without using a publication.
 
 ### Fixed
 
