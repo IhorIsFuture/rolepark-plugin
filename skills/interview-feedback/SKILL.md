@@ -65,4 +65,4 @@ Submit? (yes / change …)
 
 - Ratings are whole numbers 1–5; at least one rating or the recommendation is needed for a submitted scorecard.
 - Interviews booked by the candidate in Calendly can't be moved from RolePark.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list).
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: Customizations → Installed → MCP Servers → Authenticate next to `rolepark`, then paste the code shown after sign-in into Enter authorization code and select Submit).

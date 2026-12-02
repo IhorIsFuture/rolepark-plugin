@@ -102,3 +102,4 @@ A good shortlist has the same number of rows as candidates reviewed, gives at le
 - `… [truncated]` marks text cut at 2,000 characters. Say so if a verdict depends on the cut part.
 - The pipeline lists at most 100 applications per stage. `count` is the full number.
 - Hiring managers and interviewers see less: on anonymized stages there is no name, contacts or CV, and an interviewer's profile view (`evaluatorView: true`) has no salary expectations. Base the review on what's visible and say so.
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: Customizations → Installed → MCP Servers → Authenticate next to `rolepark`, then paste the code shown after sign-in into Enter authorization code and select Submit), sign in to RolePark and allow access.

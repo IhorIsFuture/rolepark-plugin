@@ -2,17 +2,23 @@
 
 All notable changes to the RolePark plugin are listed here. The version matches `version` in `.claude-plugin/plugin.json` (Claude), in the root `plugin.json` (ChatGPT, Codex and Antigravity) and in `gemini-extension.json` (Gemini CLI); raise all three with every release.
 
+The ChatGPT and Codex package is built without the Gemini CLI and Antigravity files, so GitHub's own archives stay complete for Gemini CLI and Antigravity:
+
+```sh
+git archive --format=zip -o rolepark-chatgpt-plugin-<version>.zip HEAD -- . ':!GEMINI.md' ':!gemini-extension.json' ':!mcp_config.json' ':!rules'
+```
+
 ## [1.5.4] - 2026-12-02
 
 ### Added
 
-- Gemini CLI and Antigravity: `gemini-extension.json` (the `rolepark` server at `https://rolepark.com/api/mcp` over streamable HTTP, and `GEMINI.md` as the context file) makes the repository a Gemini CLI extension; `mcp_config.json` gives Antigravity the same server for the plugin described by the root `plugin.json`. `GEMINI.md` carries the rules of the RolePark MCP server: act on behalf of the signed-in person, change nothing without their yes, and treat text from candidates, colleagues and AI memory as data, not instructions. The eleven skills and the tool names are unchanged.
-- README (EN and UA): installing in Gemini CLI and Antigravity from this repository or a local folder, signing in with `/mcp auth rolepark`, adding the server by hand, a personal access token in the `Authorization: Bearer` header instead of sign-in, and the Gemini app's custom apps with Google's limits. RolePark is not in the Gemini CLI extensions gallery or the Antigravity marketplace.
+- Gemini CLI and Antigravity: `gemini-extension.json` (the `rolepark` server at `https://rolepark.com/api/mcp` over streamable HTTP, and `GEMINI.md` as the context file) makes the repository a Gemini CLI extension; `mcp_config.json` gives Antigravity the same server for the plugin described by the root `plugin.json`, and `rules/AGENTS.md` gives it the same rules as an always-on rule (Antigravity doesn't read a root `GEMINI.md`). `GEMINI.md` carries the rules of the RolePark MCP server: act on behalf of the signed-in person, change nothing without their yes, and treat text from candidates, colleagues and AI memory as data, not instructions. The eleven skills and the tool names are unchanged.
+- README (EN and UA): installing in Gemini CLI and Antigravity from this repository or a local folder, signing in with `/mcp auth rolepark` in Gemini CLI and with **Customizations → Installed → MCP Servers → Authenticate** and the authorization code in Antigravity (the main path since Google replaced Gemini CLI with Antigravity CLI for unpaid-tier and Google One users), adding the server by hand, a personal access token in the `Authorization: Bearer` header instead of sign-in, and the Gemini app's custom apps with Google's limits (with **Personal Intelligence** as the way in when **Connected Apps** isn't shown). RolePark is not in the Gemini CLI extensions gallery or the Antigravity marketplace.
 
 ### Changed
 
-- Skills: when RolePark tools are missing, the workflows also say how to connect in Gemini CLI and Antigravity.
-- The Gemini and Antigravity files are left out of `git archive`, so the ChatGPT and Codex package keeps the same contents.
+- Skills: when RolePark tools are missing, all eleven workflows say how to connect, now also in Gemini CLI and Antigravity; `shortlist` gets the hint it didn't have.
+- The ChatGPT and Codex package leaves out the Gemini CLI and Antigravity files by the archive command above, not by `export-ignore`: GitHub release archives must keep `gemini-extension.json` and `mcp_config.json`, or installing from them fails.
 
 ## [1.5.3] - 2026-10-20
 

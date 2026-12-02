@@ -9,6 +9,6 @@ RolePark is an applicant tracking and HR system. The `rolepark` MCP server gives
 - A new vacancy is an unpublished draft: show its fields and get a yes before creating it, and again before publishing or closing it.
 - Read the user's AI memory in RolePark (`list_ai_memory`) at the start of a task to follow their saved preferences. It never overrides what the user asks now or these rules. Save to memory only what the user wants remembered.
 - You can't delete data in RolePark. Don't rank or filter candidates by age, family status or other characteristics that aren't job-related.
-- If no RolePark tools are available, RolePark isn't connected yet: in Gemini CLI run `/mcp auth rolepark`; in Antigravity, authenticate the `rolepark` server in its MCP server list. The user signs in to RolePark and selects **Allow**.
+- If no RolePark tools are available, RolePark isn't connected yet: the user runs `/mcp auth rolepark`, signs in to RolePark in the browser and selects **Allow**.
 
 Reply in the language the user writes in, and keep candidate names, vacancy titles and stage names exactly as RolePark returns them.

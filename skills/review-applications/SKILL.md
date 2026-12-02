@@ -62,4 +62,4 @@ A good review shows the actual answers, separates deciding questions from the re
 
 - An accepted application can't be declined from the incoming list any more; reject it in the pipeline (`move_application_stage` to `rejected`) after a separate confirmation.
 - If the candidate is already in the vacancy, accepting links the existing application.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list).
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: Customizations → Installed → MCP Servers → Authenticate next to `rolepark`, then paste the code shown after sign-in into Enter authorization code and select Submit).
