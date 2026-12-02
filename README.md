@@ -39,6 +39,39 @@ The same plugin is packaged for the ChatGPT and Codex plugin directory: the root
 
 The same rules apply there: your own RolePark access, skills that show each change and wait for your yes, and every change recorded in your company's audit log. Whether ChatGPT also asks before a tool call depends on the app's permissions in ChatGPT (see [How it keeps you in control](#how-it-keeps-you-in-control)). What the assistant reads from RolePark becomes part of your conversation and is processed by OpenAI under your agreement with OpenAI. You can disconnect in RolePark under **Profile → AI agents**.
 
+## Gemini CLI and Antigravity
+
+This repository is also a Gemini CLI extension and an Antigravity plugin: `gemini-extension.json` and `GEMINI.md` describe it for Gemini CLI, `plugin.json` and `mcp_config.json` for Antigravity, and the eleven skills are shared. RolePark is not in the Gemini CLI extensions gallery or the Antigravity plugin marketplace, so install it from this repository or a local copy. The RolePark MCP server is compatible with both at the MCP and OAuth protocol level, checked by automated tests of their sign-in requests; it has not yet been tried in a live Gemini CLI or Antigravity session.
+
+**Gemini CLI**
+
+1. Install the extension: `gemini extensions install https://github.com/IhorIsFuture/rolepark-plugin` (or a local folder: `gemini extensions install /path/to/rolepark-plugin`).
+2. Start `gemini` and run `/mcp auth rolepark`. Your browser opens RolePark: sign in, check the account, company and access, and select **Allow**. Keep **Make changes** checked if you want the assistant to make changes; without it, it can only look things up.
+3. Ask in your own words, for example "What needs my attention in hiring today?".
+
+**Antigravity**
+
+1. Install the plugin: `agy plugin install https://github.com/IhorIsFuture/rolepark-plugin` (or `agy plugin install /path/to/rolepark-plugin`). If the Gemini CLI extension is already installed, `agy plugin import gemini` brings it over.
+2. Authenticate the `rolepark` server in Antigravity's list of MCP servers, sign in to RolePark and select **Allow**.
+
+**Without the plugin.** Add only the server. In Gemini CLI, under `mcpServers` in `~/.gemini/settings.json`:
+
+```json
+"rolepark": { "type": "http", "url": "https://rolepark.com/api/mcp" }
+```
+
+In Antigravity, in `~/.gemini/config/mcp_config.json` (all projects) or `.agents/mcp_config.json` (one workspace):
+
+```json
+"rolepark": { "serverUrl": "https://rolepark.com/api/mcp" }
+```
+
+**With a personal access token instead of sign-in.** Where a browser sign-in is not possible, for example on a server, create a token in RolePark under **Profile → AI agents → Personal access tokens** and send it in the `Authorization: Bearer` header: add `"headers": { "Authorization": "Bearer <your token>" }` next to `url` or `serverUrl`. The token acts with your access, is shown only once and works until it expires or you revoke it; keep the file private, like a password. More: https://rolepark.com/ai-assistants/http-api
+
+**Gemini app.** On gemini.google.com you can add RolePark as a custom app (**Settings → Connected Apps → Custom apps → Add a custom app**, URL `https://rolepark.com/api/mcp`). According to Google, custom apps are available only to people 18 or over in the US with a personal Google Account and Gemini history on, and only in English; work and school accounts can't add them yet.
+
+The same rules apply in Gemini: your own RolePark access, skills that show each change and wait for your yes, and every change recorded in your company's audit log with the client's name. What the assistant reads from RolePark is processed by Google under your agreement with Google. You can disconnect in RolePark under **Profile → AI agents**.
+
 ## What you can ask
 
 Describe the task in your own words, in Ukrainian, English, Polish or another language. Claude replies in the language you write in. You can also type `/` in the message box and pick a RolePark skill.
@@ -161,6 +194,18 @@ Email [help@rolepark.com](mailto:help@rolepark.com). You can also use the feedba
 ### ChatGPT і Codex
 
 Той самий плагін зібраний і для каталогу плагінів ChatGPT і Codex: там його описують кореневі `plugin.json` і `mcp.json`, а одинадцять скілів спільні. Коли RolePark зʼявиться в цьому каталозі, відкрийте **Plugins** у ChatGPT чи Codex, додайте **RolePark**, підключіть його й увійдіть у RolePark. Правила ті самі: лише ваші права, скіли показують кожну зміну й чекають вашого «так», журнал аудиту. Чи питатиме ChatGPT ще й перед викликом інструмента, залежить від дозволів застосунку в ChatGPT. Те, що асистент читає з RolePark, обробляє OpenAI згідно з вашою угодою з OpenAI.
+
+### Gemini CLI та Antigravity
+
+Цей репозиторій — також розширення Gemini CLI і плагін Antigravity: для Gemini CLI його описують `gemini-extension.json` і `GEMINI.md`, для Antigravity — `plugin.json` і `mcp_config.json`, а одинадцять скілів спільні. У галереї розширень Gemini CLI і в каталозі плагінів Antigravity RolePark немає, тож встановлюйте з цього репозиторію чи локальної копії. MCP-сервер RolePark сумісний з обома за протоколами MCP і OAuth, що перевіряють автоматичні тести їхніх запитів входу; у живій сесії Gemini CLI чи Antigravity його ще не пробували.
+
+- **Gemini CLI:** `gemini extensions install https://github.com/IhorIsFuture/rolepark-plugin` (або локальна тека), потім у `gemini` виконайте `/mcp auth rolepark`, увійдіть у RolePark і натисніть **Дозволити**.
+- **Antigravity:** `agy plugin install https://github.com/IhorIsFuture/rolepark-plugin` (або `agy plugin import gemini`, якщо розширення вже є в Gemini CLI), потім автентифікуйте сервер `rolepark` у списку MCP-серверів Antigravity.
+- **Без плагіна:** у Gemini CLI додайте в `mcpServers` файлу `~/.gemini/settings.json` запис `"rolepark": { "type": "http", "url": "https://rolepark.com/api/mcp" }`, в Antigravity у `~/.gemini/config/mcp_config.json` — `"rolepark": { "serverUrl": "https://rolepark.com/api/mcp" }`.
+- **Персональний токен замість входу** (наприклад, на сервері): створіть його в RolePark у **Профіль → AI-агенти → Персональні токени** і додайте поруч з адресою `"headers": { "Authorization": "Bearer <ваш токен>" }`. Токен діє з вашими правами й показується один раз; бережіть файл як пароль. Докладніше: https://rolepark.com/uk/ai-assistants/http-api
+- **Застосунок Gemini:** на gemini.google.com RolePark можна додати як власний застосунок (**Settings → Connected Apps → Custom apps → Add a custom app**, адреса `https://rolepark.com/api/mcp`). За довідкою Google, це доступно лише людям від 18 років у США з особистим акаунтом Google і ввімкненою історією Gemini, і лише англійською; робочі й навчальні акаунти поки не можуть.
+
+Правила ті самі: лише ваші права, скіли показують кожну зміну й чекають вашого «так», журнал аудиту з назвою клієнта. Те, що асистент читає з RolePark, обробляє Google згідно з вашою угодою з Google. Відключити можна в **Профіль → AI-агенти**.
 
 ### Що можна попросити
 

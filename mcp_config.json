@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "rolepark": {
+      "serverUrl": "https://rolepark.com/api/mcp"
+    }
+  }
+}

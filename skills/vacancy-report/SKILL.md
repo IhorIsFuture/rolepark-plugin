@@ -63,4 +63,4 @@ Sources: LinkedIn 20 → 1 hire · career page 14 → 0 · referral 5 → 0 · D
 
 - `reached` counts applications that ever reached a stage, so it can be larger than `now`.
 - Custom stages are counted in `otherStages`, not in the standard rows: say so, and take their counts from `get_vacancy_pipeline` if the user needs them.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins).
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list).

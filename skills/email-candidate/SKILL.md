@@ -52,4 +52,4 @@ Replies go to your email. The email is sent at once and can't be recalled. Send?
 
 - Templates whose text uses an unknown variable are refused by RolePark; fix the template in RolePark.
 - RolePark's paused automatic candidate emails don't stop an email you send yourself.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins).
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list).

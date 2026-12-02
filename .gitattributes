@@ -1,0 +1,7 @@
+# CADRO-2217: файли Gemini CLI й Antigravity — не в пакеті ChatGPT/Codex (`git archive`).
+# Gemini CLI ставить розширення клоном репозиторію (релізів GitHub немає); якщо колись
+# зʼявиться реліз GitHub, архів вихідного коду буде без цих файлів — додайте до релізу власний архів.
+.gitattributes export-ignore
+GEMINI.md export-ignore
+gemini-extension.json export-ignore
+mcp_config.json export-ignore

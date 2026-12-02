@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rolepark",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Recruiting workflows for the RolePark applicant tracking system: a daily briefing, application review with a shortlist and interview scheduling, interview prep, candidate search in your own database, adding a candidate from a CV, creating a vacancy from a job description, reviewing incoming applications with screening answers, emailing candidates, interview scorecards, vacancy analytics, and pipeline updates for hiring managers. The assistant works with your own RolePark access, and its workflows show each change and wait for your yes.",
   "author": {
     "name": "RolePark",
@@ -118,7 +118,7 @@
         "commerce_description": "RolePark does not sell products or process payments through this plugin."
       },
       "publication": {
-        "release_notes": "Version 1.5.3: the create-vacancy workflow explains that RolePark sends vacancy changes to live job board postings by itself, except values set for a board and a salary in a currency the board doesn't take; those change with publish_vacancy_to_boards and only the changed options. The assistant no longer says a posting was updated without checking. Wording: assistants add notes, and with a tool allowed permanently, emails and publications can go out without a separate question.",
+        "release_notes": "Version 1.5.4: when RolePark isn't connected, the workflows also say how to connect it in Gemini CLI and Antigravity, which can now use the same plugin. The tools and workflows are unchanged.",
         "translations": {
           "uk-UA": {
             "subtitle": "Ваша воронка найму в чаті",

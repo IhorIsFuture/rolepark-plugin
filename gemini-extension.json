@@ -1,0 +1,12 @@
+{
+  "name": "rolepark",
+  "version": "1.5.4",
+  "description": "Recruiting workflows for the RolePark applicant tracking system: daily briefing, shortlist and interview scheduling, interview prep, candidate search, adding candidates and vacancies, incoming applications, candidate emails, scorecards, vacancy analytics and pipeline updates. Works with your own RolePark access; each change is shown and waits for your yes.",
+  "mcpServers": {
+    "rolepark": {
+      "type": "http",
+      "url": "https://rolepark.com/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -107,4 +107,4 @@ A good card shows only fields that came from the source or from the user, says w
 - `update_vacancy` doesn't change the status; `set_vacancy_status` does. Pausing works only for a published vacancy.
 - Stage templates are an ATS feature; on the Free plan there are none.
 - `publish_vacancy_to_boards` works only for an active (published) vacancy and only for boards the company connected. It doesn't remove or pause a posting: pausing, closing or making the vacancy internal takes it down from the paid boards, and bringing it back there is a person's job in RolePark.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins), sign in to RolePark and allow access.
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list), sign in to RolePark and allow access.

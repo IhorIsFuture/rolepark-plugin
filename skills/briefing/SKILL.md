@@ -76,4 +76,4 @@ A good briefing fits on one screen (about 25 lines), and every line names a cand
 - `list_my_interviews` returns past interviews only with `includePast: true`. Use it only if the user asks about earlier interviews.
 - `get_vacancy_pipeline` returns at most 100 applications per stage, while `count` is the full number. If `count` is larger, say the details cover the first 100.
 - Show the stage `name` from the pipeline, not the stage key.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins), sign in to RolePark and allow access.
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list), sign in to RolePark and allow access.

@@ -80,4 +80,4 @@ A good brief fits on one to two screens, cites a source for every fact, has ques
 - `get_candidate` may return `merged: true` with `mergedIntoId`. Read that profile instead.
 - `… [truncated]` marks text cut at 2,000 characters. Say so if something important may be cut.
 - An interviewer gets a reduced profile (`evaluatorView: true`), with no contacts, salary expectations or recruiter history, and may be refused notes or activity (403). Build the brief from what's visible, name what's missing, and don't ask the user to share hidden fields.
-- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins), sign in to RolePark and allow access.
+- No RolePark tools available means RolePark isn't connected. Tell the user to connect RolePark from the plugin (in Claude: the plugin's Connectors tab; in ChatGPT or Codex: the RolePark plugin in Plugins; in Gemini CLI: run `/mcp auth rolepark`; in Antigravity: authenticate the `rolepark` server in its MCP server list), sign in to RolePark and allow access.
