@@ -17,7 +17,7 @@ git archive --format=zip -o rolepark-chatgpt-plugin-<version>.zip HEAD -- . ':!G
 
 ### Changed
 
-- Skills: when RolePark tools are missing, all eleven workflows say how to connect, now also in Gemini CLI and Antigravity; `shortlist` gets the hint it didn't have.
+- Skills: when RolePark tools are missing, all eleven workflows say how to connect, now also in Gemini CLI and Antigravity; `shortlist` gets the hint it didn't have. For Antigravity the hint follows the real order: Authenticate, sign in to RolePark and select Allow, then paste the authorization code and select Submit.
 - The ChatGPT and Codex package leaves out the Gemini CLI and Antigravity files by the archive command above, not by `export-ignore`: GitHub release archives must keep `gemini-extension.json` and `mcp_config.json`, or installing from them fails.
 
 ## [1.5.3] - 2026-10-20
